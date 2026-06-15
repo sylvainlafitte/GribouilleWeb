@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============================================================
+       SEO  —  set SITE_URL once you've picked a domain.
+       Find/replace  https://REPLACE_WITH_YOUR_DOMAIN  everywhere
+       (also in robots.txt and sitemap.xml).
+       ============================================================ -->
+  <title>Gribouille — Frame and keep your child's artwork</title>
+  <meta name="description" content="Gribouille is an iPhone &amp; iPad app that turns your child's drawings into a beautiful gallery wall. Snap a photo, frame it, and keep every masterpiece — synced with iCloud.">
+  <link rel="canonical" href="https://REPLACE_WITH_YOUR_DOMAIN/">
+  <meta name="theme-color" content="#FF5A1F">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gribouille">
+  <meta property="og:title" content="Gribouille — Frame and keep your child's artwork">
+  <meta property="og:description" content="Turn your child's drawings into a beautiful gallery wall. Snap, frame, and keep every masterpiece — synced with iCloud.">
+  <meta property="og:url" content="https://REPLACE_WITH_YOUR_DOMAIN/">
+  <meta property="og:image" content="https://REPLACE_WITH_YOUR_DOMAIN/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gribouille — Frame and keep your child's artwork">
+  <meta name="twitter:description" content="Turn your child's drawings into a beautiful gallery wall. Snap, frame, and keep every masterpiece — synced with iCloud.">
+  <meta name="twitter:image" content="https://REPLACE_WITH_YOUR_DOMAIN/assets/og-image.png">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo.png" type="image/png" sizes="160x160">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured data: helps Google show this as an app result -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Gribouille",
+    "operatingSystem": "iOS",
+    "applicationCategory": "LifestyleApplication",
+    "url": "https://apps.apple.com/app/id6762358574",
+    "description": "Gribouille turns your child's drawings into a beautiful gallery wall. Snap a photo, frame it, and keep every masterpiece — synced with iCloud.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+
+<body>
+  <main class="hero">
+    <!-- ── Left: copy + download ───────────────────────────────── -->
+    <div class="hero__copy">
+      <div class="brand">
+        <img class="brand__icon" src="assets/favicon.svg" alt="" width="40" height="40">
+        <span class="brand__name">Gribouille</span>
+      </div>
+
+      <h1 class="hero__title">Your child's masterpieces, beautifully kept.</h1>
+
+      <p class="hero__lead">
+        Snap a photo of your child's latest drawing, give it a frame, and hang it
+        on an endless gallery wall. Gribouille turns the fridge-door pile into a
+        lasting little museum of their creativity — synced across all your devices.
+      </p>
+
+      <a class="appstore" href="https://apps.apple.com/app/id6762358574"
+         aria-label="Download Gribouille on the App Store">
+        <img src="assets/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+             alt="Download on the App Store" width="168" height="56">
+      </a>
+
+      <p class="hero__meta">Free · iPhone &amp; iPad · iCloud sync</p>
+    </div>
+
+    <!-- ── Right: phone with demo video + scribble accents ─────── -->
+    <div class="hero__media">
+      <div class="phone">
+        <!-- Scribbles are anchored to the device so they track it at every width. -->
+        <div class="scribbles" aria-hidden="true">
+          <img class="scribble scribble--c" src="assets/scribbles/c.svg" alt="">
+          <img class="scribble scribble--b" src="assets/scribbles/b.svg" alt="">
+          <!-- a.svg hidden for now:
+          <img class="scribble scribble--a" src="assets/scribbles/a.svg" alt=""> -->
+        </div>
+        <!-- Video sits behind the iPhone PNG; the frame's transparent screen reveals it. -->
+        <div class="phone__screen">
+          <!-- Drop your screen recording at assets/demo.mp4 — it autoplays here.
+               Until then the poster (a real app screenshot) is shown. -->
+          <video class="phone__video" poster="assets/demo-poster.jpg"
+                 autoplay muted loop playsinline preload="metadata"
+                 aria-label="Gribouille app demo">
+            <source src="assets/demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <img class="phone__frame" src="assets/iphone-frame.png" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year">2026</span> Gribouille</span>
+    <nav class="site-footer__nav">
+      <a href="https://apps.apple.com/app/id6762358574">App Store</a>
+      <!-- Add a privacy policy / support link when you have one -->
+    </nav>
+  </footer>
+
+  <script>
+    // Year, and respect "reduce motion": no autoplay, show controls instead.
+    document.getElementById('year').textContent = new Date().getFullYear();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var v = document.querySelector('.phone__video');
+      if (v) { v.removeAttribute('autoplay'); v.setAttribute('controls', ''); v.pause(); }
+    }
+  </script>
+</body>
+</html>
